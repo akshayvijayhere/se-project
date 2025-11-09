@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Courses — Course Registration System</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <img src="head.png" alt="Course Registration Banner" width="150" height="60">
+      <h2 class="logo">COURSE REGISTRATION SYSTEM</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="mycourses.html" class="active">My Courses</a></li>
+        <li><a href="demo.html">Book Demo</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>My Courses</h1>
+        <p>View and manage the courses you're enrolled in.</p>
+      </div>
+    </section>
+
+    <section id="my-course-list" class="grid"></section>
+  </main>
+
+  <script>
+    function getRegisteredCourses() {
+      return JSON.parse(localStorage.getItem("registeredCourses")) || [];
+    }
+
+    function saveRegisteredCourses(list) {
+      localStorage.setItem("registeredCourses", JSON.stringify(list));
+    }
+
+    function renderMyCourses() {
+      const container = document.getElementById("my-course-list");
+      if (!container) return;
+
+      const registered = getRegisteredCourses();
+      container.innerHTML = "";
+
+      if (registered.length === 0) {
+        container.innerHTML = "<p>You have not registered for any courses yet.</p>";
+        return;
+      }
+
+      registered.forEach(course => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${course.image}" alt="${course.title}" class="course-img">
+          <div style="color:#0f172a;">
+            <h3>${course.title}</h3>
+            <p><strong>Instructor:</strong> ${course.instructor}</p>
+            <p><strong>Duration:</strong> ${course.duration}</p>
+            <button onclick="removeCourse(${course.id})" class="btn secondary">Remove</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function removeCourse(courseId) {
+      let registered = getRegisteredCourses();
+      registered = registered.filter(c => c.id !== courseId);
+      saveRegisteredCourses(registered);
+      renderMyCourses();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderMyCourses);
+  </script>
+</body>
+</html>

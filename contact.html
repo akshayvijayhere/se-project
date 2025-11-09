@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Course Registration System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <img src="head.png" alt="Course Registration Banner" width="150" height="60">
+      <h2 class="logo">COURSE REGISTRATION SYSTEM</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="mycourses.html">My Courses</a></li>
+        <li><a href="demo.html">Book Demo</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Contact Us</h1>
+        <p>Have questions or need help? Reach out and we’ll get back to you shortly.</p>
+      </div>
+    </section>
+
+    <section class="card contact">
+      <form id="contactForm">
+        <label for="name" style="color:#0f172a;">Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your name" />
+
+        <label for="email" style="color:#0f172a;">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com" />
+
+        <label for="message" style="color:#0f172a;">Your Message</label>
+        <textarea id="message" name="message" rows="5" required placeholder="Type your message here..."></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <section class="card" style="margin-top: 30px;">
+      <h3>📧 Email</h3>
+      <p>support@courseregistration.com</p>
+
+      <h3>📍 Address</h3>
+      <p>123 Learning Lane, Jaipur, Rajasthan, India</p>
+
+      <h3>📞 Phone</h3>
+      <p>+91 98765 43210</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

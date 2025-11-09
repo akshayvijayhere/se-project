@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — Course Registration System</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <img src="head.png" alt="Course Registration Banner" width="150" height="60">
+      <h2 class="logo">COURSE REGISTRATION SYSTEM</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="mycourses.html">My Courses</a></li>
+        <li><a href="demo.html">Book Demo</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h1 id="course-title">Register for Course</h1>
+        <p>Fill out the form below to complete your registration.</p>
+      </div>
+    </section>
+
+    <section class="card" style="max-width: 500px; margin: auto; color:#0f172a;">
+      <form id="registrationForm">
+        <label for="name" style="color:#0f172a;">Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your name" />
+
+        <label for="email" style="color:#0f172a;">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com" />
+
+        <label for="phone" style="color:#0f172a;">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required placeholder="e.g. +91 9876543210" />
+
+        <button type="submit" class="btn" style="margin-top: 10px;">Submit Registration</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const courses = {
+      1: {
+        id: 1,
+        title: "Web Development",
+        instructor: "John Doe",
+        duration: "6 Weeks",
+        description: "Learn HTML, CSS, and JavaScript to build modern websites.",
+        image: "assets/images/webdev.jpg"
+      },
+      2: {
+        id: 2,
+        title: "Data Structures",
+        instructor: "Jane Smith",
+        duration: "8 Weeks",
+        description: "Master arrays, linked lists, trees, graphs, and algorithms.",
+        image: "assets/images/dsa.jpg"
+      },
+      3: {
+        id: 3,
+        title: "Python Programming",
+        instructor: "Alice Johnson",
+        duration: "5 Weeks",
+        description: "Introductory Python course covering basics and OOP.",
+        image: "assets/images/python.jpg"
+      },
+      4: {
+        id: 4,
+        title: "Machine Learning",
+        instructor: "David Lee",
+        duration: "10 Weeks",
+        description: "Hands-on ML algorithms with Python and Scikit-learn.",
+        image: "assets/images/ml.jpg"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const courseId = parseInt(params.get("courseId"));
+    const course = courses[courseId];
+
+    document.getElementById("course-title").textContent = `Register for ${course?.title || "Unknown Course"}`;
+
+    function getRegisteredCourses() {
+      return JSON.parse(localStorage.getItem("registeredCourses")) || [];
+    }
+
+    function saveRegisteredCourses(list) {
+      localStorage.setItem("registeredCourses", JSON.stringify(list));
+    }
+
+    document.getElementById("registrationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!name || !email || !phone) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const registered = getRegisteredCourses();
+      if (!registered.find(c => c.id === course.id)) {
+        registered.push(course);
+        saveRegisteredCourses(registered);
+      }
+
+      alert(`Registration successful for ${course.title}!`);
+      window.location.href = "mycourses.html";
+    });
+  </script>
+</body>
+</html>

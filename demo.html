@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Book Demo — Course Registration System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <img src="head.png" alt="Course Registration Banner" width="150" height="60">
+      <h2 class="logo">COURSE REGISTRATION SYSTEM</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="mycourses.html">My Courses</a></li>
+        <li><a href="demo.html" class="active">Book Demo</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container demo-page">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Book a Free Demo</h1>
+        <p>Try a live demo for any course you are interested in. Choose a slot and we will confirm your session.</p>
+      </div>
+    </section>
+
+    <section class="book-demo card">
+      <h2>Schedule your demo</h2>
+
+      <form id="demoForm" novalidate>
+        <div class="form-row">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" name="fullName" type="text" required minlength="2" placeholder="Your full name" />
+          <span class="error" id="err-name"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          <span class="error" id="err-email"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" required placeholder="+91 98765 43210"
+                 pattern="^\+?\d{7,15}$" />
+          <span class="error" id="err-phone"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="course">Select Course</label>
+          <select id="course" name="course" required>
+            <option value="">-- Choose a course --</option>
+            <option value="web-development">Web Development</option>
+            <option value="data-science">Data Science</option>
+            <option value="digital-marketing">Digital Marketing</option>
+            <option value="ui-ux">UI / UX Design</option>
+            <option value="cloud">Cloud Computing</option>
+          </select>
+          <span class="error" id="err-course"></span>
+        </div>
+
+        <div class="form-row grid-2">
+          <div>
+            <label for="date">Preferred Date</label>
+            <input id="date" name="date" type="date" required />
+            <span class="error" id="err-date"></span>
+          </div>
+          <div>
+            <label for="time">Preferred Time</label>
+            <input id="time" name="time" type="time" required />
+            <span class="error" id="err-time"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Mode</label>
+          <div class="radio-row">
+            <label><input type="radio" name="mode" value="online" checked /> Online</label>
+            <label><input type="radio" name="mode" value="in-person" /> In-person</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="message">Short Message (optional)</label>
+          <textarea id="message" name="message" rows="4" placeholder="Any preferences or questions"></textarea>
+        </div>
+
+        <div class="form-row consent">
+          <label>
+            <input id="consent" name="consent" type="checkbox" required />
+            I agree to be contacted about my demo booking.
+          </label>
+          <span class="error" id="err-consent"></span>
+        </div>
+
+        <div class="form-row">
+          <button type="submit" class="btn">Request Demo</button>
+          <button type="button" id="resetBtn" class="btn secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="info card">
+      <h3>What happens next</h3>
+      <p>After you submit, we check availability and send a confirmation email with meeting details. If your chosen slot is unavailable, we will propose nearest alternatives.</p>
+    </section>
+
+  </main>
+
+  <!-- Confirmation modal -->
+  <div id="confirmModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="confirmTitle">
+    <div class="modal-content">
+      <h3 id="confirmTitle">Demo request received</h3>
+      <p id="confirmMsg"></p>
+      <button id="closeModal" class="btn">Close</button>
+    </div>
+  </div>
+
+  <script src="demo.js"></script>
+</body>
+</html>
